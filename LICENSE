@@ -1,0 +1,42 @@
+XIONIA KERNEL, JAULA DE FARADAY & SÃSO — LICENCIA PROPIETARIA
+=============================================================
+
+Copyright (C) 2026 Fernando Martin Lopez — Corrientes, República Argentina.
+Todos los derechos reservados (All Rights Reserved).
+
+1. PROPIEDAD INTELECTUAL
+El código fuente, los binarios compilados (incluyendo libxionia.so y Sãso),
+la documentación técnica y la arquitectura integral del sistema —incluyendo
+XionIA Kernel, el modelo de aislamiento "Jaula de Faraday", la orquestación y
+el blend específico de protocolos, túneles soberanos, faros amnésicos y
+sesiones cifradas, así como las marcas "XionIA", "XionIA Faraday" y "Sãso"—
+son propiedad intelectual exclusiva de Fernando Martin Lopez (en adelante,
+"el Autor").
+
+2. RESTRICCIONES
+Salvo autorización previa, expresa y por escrito del Autor, queda estrictamente
+prohibido:
+  a) Copiar, reproducir, distribuir, publicar o poner a disposición de terceros
+     el código fuente, los binarios o la documentación, total o parcialmente.
+  b) Modificar, adaptar, traducir o crear obras derivadas.
+  c) Descompilar, desensamblar o aplicar ingeniería inversa sobre los binarios
+     para extraer el blend, la orquestación o la lógica del kernel.
+  d) Usar el software o su arquitectura con fines comerciales, corporativos,
+     gubernamentales o como servicio para terceros (SaaS, relay pago o marca
+     blanca).
+
+3. LICENCIAMIENTO COMERCIAL
+Toda integración, distribución o uso comercial requiere un contrato de licencia
+escrito emitido por el Autor.
+Contacto oficial: https://xionia.uk — https://mamanga.com.ar
+
+4. COMPONENTES DE TERCEROS
+Este software utiliza bibliotecas de terceros bajo licencias permisivas
+(MIT, BSD, Apache 2.0), detalladas en THIRD_PARTY_NOTICES.txt. Dichas licencias
+aplican exclusivamente a esos módulos externos y no otorgan derecho alguno
+sobre XionIA Kernel, la Jaula de Faraday ni Sãso.
+
+5. EXCLUSIÓN DE GARANTÍAS
+El software se entrega "tal cual" ("AS IS"), sin garantías expresas ni
+implícitas. El Autor no asume responsabilidad por daños directos o indirectos
+derivados de su uso o imposibilidad de uso.
