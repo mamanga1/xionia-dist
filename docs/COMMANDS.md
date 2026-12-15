@@ -468,7 +468,7 @@ sobre el MISMO mensaje, ambas obligatorias (`pkg/pq/firma.go`,
 |---|---|
 | Consola Derinkuyu | **Viva**: re-importá el peer con las 4 claves (`acl import <did> <ed> <x> <kem>`) en ambos nodos y el túnel pasa a híbrido solo. `share`/`whoami` ya muestran PubKem + Huella PQ |
 | node.key | Migración v2 atómica: semilla ML-KEM con backup `.bak`; si algo falla, arranca en legado — jamás pierde el DID |
-| APK Sãso (Lite / Full) | **Viva (`2e45141`)**: Sãso Lite `2.0` y Sãso Full `2.3.2` ya exportan/importan `PubKem` (4ª clave) y negocian sesión **IKpsk2 híbrida (`X25519 + ML-KEM-768`)** con huella PQ de 16 chars (degradando solo a IK clásico con nodos legados de 3 claves). Mensajes y PTT Codec2 2400 bps (`__C2__`, tope 10 s) operan `DIRECT + RELAY`; VoIP (`amrnb`) y `XFER4` (`pion/sctp`) operan `SOLO POR DIRECT` |
+| APK Sãso (Lite / Full) | **Viva (`2e45141`)**: Sãso Lite `2.0` y Sãso Full `2.3.2` ya exportan/importan `PubKem` (4ª clave) y negocian sesión **IKpsk2 híbrida (`X25519 + ML-KEM-768`)** con huella PQ de 16 chars (degradando solo a IK clásico con nodos legados de 3 claves). Mensajes y notas de voz PTT (`__VOZ__`) operan `DIRECT + RELAY`; VoIP (`amrnb`) y `XFER4` (`pion/sctp`) operan `SOLO POR DIRECT` |
 | Anti-impersonación | El chequeo PeerStatic-vs-ACL cubre ambas ramas (IK e IKpsk2): impostor = sesión descartada |
 
 Detalle fino: `pkg/pq` · `TECHNICAL.md` §2.

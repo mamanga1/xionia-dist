@@ -429,7 +429,7 @@ Cuando XionIA sea auditado, el enfoque será dual:
 | Auditoría formal | Verificación matemática de la FSM | 🔄 Horizonte |
 | Enjambre CF (buzón v1) | Bootstrap por HTTPS/443 a dominios inocuos: anillo híbrido de dos tiers (Cloudflare + faros soberanos), POST ≤4 KB, lectura única, TTL 120 s — **CF nunca solo** | 🔄 Diseño aprobado |
 | XIP-1 «tarjeta sellada» | Primer contacto sin canal privado: código corto humano + PAKE + blob efímero de un solo uso (TTL 15 min) en el buzón — el faro como caja de canje ciega | 🔄 Diseño |
-| Voz Zappa (Sãso 2.3.2) | VoIP `amrnb` `SOLO POR DIRECT` (`d868b4f`: volumen hardware, `AudioFocus` exclusivo, ruta fija auricular/BT y soft-clipping `tanh`) + PTT Codec2 2400 bps (`__C2__`, tope 10 s, `DIRECT + RELAY`, interoperable con Lite `2.0`) | ✅ Producción (`2e45141`) |
+| Voz Zappa (Sãso 2.3.2) | VoIP `amrnb` `SOLO POR DIRECT` (`d868b4f`: volumen hardware, `AudioFocus` exclusivo, ruta fija auricular/BT y soft-clipping `tanh`) + notas de voz PTT (`__VOZ__`, `DIRECT + RELAY`, interoperable con Lite `2.0`) | ✅ Producción (`2e45141`) |
 | SLH-DSA (ancla génesis) | Solo si algún día hace falta; exigiría `x/crypto/slhdsa` (terceros) — con nod explícito (R4) | 🔄 Reservado |
 
 > **Nota sobre Forward Secrecy:** Noise IKpsk2 proporciona FS por handshake — cada
@@ -466,7 +466,7 @@ cada uno con su documento de diseño y sin una línea de código antes del nod:
   (WhatsApp incluido: canal de códigos desechables, no de secretos). Cierre
   anti-MITM: Huella PQ por voz.
 - **Zappa (Sãso 2.3.2)** lleva la voz sobre la sesión sin servidores dedicados de
-  voz: mensajes y PTT Codec2 2400 bps (`__C2__`, tope 10 s) operan `DIRECT + RELAY`,
+  voz: mensajes y notas de voz PTT (`__VOZ__`) operan `DIRECT + RELAY`,
   y el VoIP (`amrnb`) junto a `XFER4` (`pion/sctp`) operan **`SOLO POR DIRECT`**.
   El core (`Sãso Lite`) queda gratis — el cobro empieza con `Sãso Full`, Faros dedicados y soluciones a medida.
 - **Xionia Application Host (`XAH`, `DOCTRINA-MONTAJE-HOSTS-XAH.md`)** extiende el

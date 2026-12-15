@@ -171,7 +171,7 @@ sudo systemctl start faro
 
 **10.000 nodos ≈ 1.3 Mbps y 10 MB de RAM.** Un Raspberry Pi alimenta un pueblo entero. La entrada del registry son ~100 bytes en RAM: el faro es amnésico por diseño, no por escasez. Con una Netbook añeja de bajo consumo 24/7 (4 GB RAM), podés sostener sin despeinarte más de 100.000 nodos activos.
 
-> **Política operativa vigente:** mensajes y PTT (`__C2__` 2400 bps / `__VOZ__`) operan en **`DIRECT + RELAY`**; **VoIP (`amrnb`)** y **`XFER4` (`pion/sctp`, hasta 64 MiB)** operan **`SOLO POR DIRECT`** sobre `SendDirect`. El TTL de registro por defecto en `faro-server` es de **300 s** (`0872f74`).
+> **Política operativa vigente:** mensajes y PTT (`__VOZ__`) operan en **`DIRECT + RELAY`**; **VoIP (`amrnb`)** y **`XFER4` (`pion/sctp`, hasta 64 MiB)** operan **`SOLO POR DIRECT`** sobre `SendDirect`. El TTL de registro por defecto en `faro-server` es de **300 s** (`0872f74`).
 
 ---
 

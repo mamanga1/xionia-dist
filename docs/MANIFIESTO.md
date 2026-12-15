@@ -262,7 +262,7 @@ de nadie para hacer lo propio.
 - El faro casamentero: rebind sin cuotas, cooldown, puerto local estable
   y trampa UDP 443
 - Piel Android Sãso (Lite `2.0` y Full `2.3.2`) con testigo DIRECT/BLIND RELAY,
-  `ForceRedial`, alertas JNI en background y PTT Codec2 2400 bps (`__C2__`, tope 10 s, `DIRECT + RELAY`)
+  `ForceRedial`, alertas JNI en background y notas de voz PTT (`__VOZ__`, `DIRECT + RELAY`)
 - `XFER4`: transferencia de archivos en streaming (`pion/sctp`, hasta 64 MiB) en consola y Sãso Full, con purga EXIF/GPS y `.sig.json` Ed25519
 - La consola como taller: workspace + firma + archivos
 
@@ -270,7 +270,7 @@ de nadie para hacer lo propio.
 - **VoIP solo-direct (Sãso 2.3.2 «zappa» ✅ en producción):** llamadas `amrnb` (8 kHz) por
   `SendDirect` con control hardware de volumen, `AudioFocus` exclusivo, ruta fija
   auricular/BT y soft-clipping `tanh` — **`SOLO POR DIRECT`** (mensajes y PTT
-  Codec2 2400 bps operan `DIRECT + RELAY`).
+  notas de voz PTT operan `DIRECT + RELAY`).
   "El chat perdona 2s, una llamada no perdona 200ms": el audio en tiempo
   real como detector de mentirosos del kernel
 - **Enjambre de faros:** buzón efímero por HTTPS/443 — anillo híbrido

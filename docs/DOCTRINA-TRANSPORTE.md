@@ -34,8 +34,8 @@ solo letritas.
 * Si un par no logra perforar NAT tras su ventana de negociación (`Dial`), no
   se insiste en bucle contra el Faro: se asume su condición de red y queda en
   `relay` únicamente para mensajería liviana y señalización puntual.
-* **Estado vigente (`2e45141`, diciembre 2026):** mensajes y PTT Codec2 2400 bps
-  (`__C2__`, tope 10 s, carga liviana asincrónica) operan **`DIRECT + RELAY`**;
+* **Estado vigente (`2e45141`, diciembre 2026):** mensajes y notas de voz PTT
+  (`__VOZ__`, carga liviana asincrónica) operan **`DIRECT + RELAY`**;
   **VoIP (`amrnb`), archivos `XFER4` (`pion/sctp`, máx. 64 MiB) y túneles
   `remote` operan `SOLO POR DIRECT`** sobre `SendDirect`.
 

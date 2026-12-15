@@ -176,7 +176,7 @@ STUN (RFC 5389)                               → en el mismo puerto de señaliz
   cuando no hay túnel — el faro ve ciphertext opaco, nada más. Con el túnel
   establecido, el faro desaparece del camino (verificado: 20 min de chat
   directo con el faro caído).
-- **Política operativa vigente:** mensajes y PTT Codec2 2400 bps (`__C2__`) corren `DIRECT + RELAY`; VoIP (`amrnb`) y `XFER4` (`pion/sctp`) operan **`SOLO POR DIRECT`** sobre `SendDirect`.
+- **Política operativa vigente:** mensajes y notas de voz PTT (`__VOZ__`) corren `DIRECT + RELAY`; VoIP (`amrnb`) y `XFER4` (`pion/sctp`) operan **`SOLO POR DIRECT`** sobre `SendDirect`.
 - Capacidad medida: **10.000 nodos ≈ 1.3 Mbps y 10 MB de RAM.**
 
 ---
@@ -391,7 +391,7 @@ cd ~/sanjorge-app && flutter build apk --release
 | `derinkuyu-linux-arm64` | 10 MB | Nodos Linux ARM64 (`CGO=0`, SCTP activo) |
 | `faro-server-linux-amd64` | 7,4 MB | Descarga pública (`CGO=0`, TTL 300 s) |
 | `faro-server-linux-arm64` | 6,9 MB | Descarga pública (`CGO=0`, TTL 300 s) |
-| `Saso-Lite-2.0.apk` | 12 MB | Android arm64 (árbol aislado `TMP_LITE`, `0` símbolos VoIP/XFER/Codec2) |
+| `Saso-Lite-2.0.apk` | 12 MB | Android arm64 (árbol aislado `TMP_LITE`, `0` símbolos VoIP/XFER) |
 | `Saso-Full-2.3.apk` | 12 MB | Android arm64 (`--split-per-abi`, VoIP AMR-NB + XFER4 SCTP) |
 | `SHA256SUMS.txt` + `.minisig` | — | Verificación SHA-256 y firma Minisign |
 
