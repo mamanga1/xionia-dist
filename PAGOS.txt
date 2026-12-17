@@ -1,0 +1,20 @@
+XIONIA · DIRECCIONES OFICIALES DE PAGO DIRECTO
+Actualizado: 2026-12-17
+Verificar firma con: minisign -Vm PAGOS.txt -p xionia-release.pub
+
+1. Tether USD (USDT)
+   Red: BSC (BEP20) — NO enviar por TRC20, ERC20 ni otra red.
+   Direccion: 0x6E758805ccaDB0B46bb2Df500259573871489060
+
+2. USD Coin (USDC)
+   Red: BSC (BEP20) — NO enviar por ERC20, Polygon, Solana ni otra red.
+   Direccion: 0x6E758805ccaDB0B46bb2Df500259573871489060
+
+3. Bitcoin (BTC)
+   Red: Bitcoin mainnet
+   Direccion: bc1qjsehqrv58q5ehdfjpkgae2hds23n8y7ul6z9zm
+   Monto: equivalente a USD 18 al momento del envio (comision de red a cargo del comprador).
+
+Contacto para comprobante:
+WhatsApp: +543794983640
+Email: fernandomlopez@protonmail.com
