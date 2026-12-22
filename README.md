@@ -2,7 +2,7 @@
 
 ![Go](https://img.shields.io/badge/Go-1.27-00ADD8?style=flat&logo=go&logoColor=white)
 ![Platform](https://img.shields.io/badge/Platform-Android%20%7C%20Linux%20%7C%20Termux-blue)
-![License](https://img.shields.io/badge/License-Proprietary-red)
+![License](https://img.shields.io/badge/License-AGPL--3.0-blue)
 ![Status](https://img.shields.io/badge/Status-2e45141%20producci%C3%B3n-green)
 ![Post-Quantum](https://img.shields.io/badge/Post--Quantum-X25519%20%2B%20ML--KEM--768-blueviolet)
 ![Protocol](https://img.shields.io/badge/T%C3%BAnel-Noise%20IKpsk2%20%2B%20ML--KEM--768%20%2B%20ICE-red)
@@ -51,7 +51,7 @@ minisign -Vm SHA256SUMS.txt -p xionia-release.pub && sha256sum -c SHA256SUMS.txt
 ./faro-server-linux-amd64 -udp 55123 -wss 8444
 ```
 
-*(En entornos con licencia de código fuente: `go build -o derinkuyu ./cmd/derinkuyu/` y `go build -o faro-server ./cmd/faro-server/`).*
+Compilación directa desde el código fuente: `go build -o derinkuyu ./cmd/derinkuyu/` y `go build -o faro-server ./cmd/faro-server/`.
 
 La APK de **Sãso** (cliente Android del kernel, ediciones `Lite` y `Full`) se distribuye desde [xionia.uk](https://xionia.uk) — binario firmado.
 
@@ -144,7 +144,7 @@ Doctrina sellada: **el teléfono es oportunista** (duerme, retoma) · **la conso
 
 ## ⚖️ License
 
-[Licencia Propietaria](LICENSE) — Copyright (C) 2026 Fernando Martin Lopez. Todos los derechos reservados. Ver bibliotecas de terceros en [THIRD_PARTY_NOTICES.txt](THIRD_PARTY_NOTICES.txt).
+[GNU AGPL-3.0-only](LICENSE) — Copyright (C) 2026 Fernando Martin Lopez. El núcleo (`xionia-kernel`, `derinkuyu`, `faro-server`) se publica bajo `AGPL-3.0-only`; la app comercial `Sãso Full` permanece fuera de este árbol. Para uso comercial en productos cerrados o despliegue White-Label sin copyleft existe Licencia Comercial bajo acuerdo separado (`fernandomlopez@protonmail.com`). Ver bibliotecas de terceros en [THIRD_PARTY_NOTICES.txt](THIRD_PARTY_NOTICES.txt).
 
 ---
 

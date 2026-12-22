@@ -7,7 +7,7 @@ sesión con dos alfabetos (X25519 + ML-KEM-768) y abre el host remoto por DID
 — sin exponer un solo puerto.
 
 **Versión de este documento:** base sellada `2e45141` (Release v20 · diciembre de 2026) · Sãso Lite `2.0` / Full `2.3.2` (`XFER4` SCTP + VoIP)
-**Fuente privada:** `xionia-kernel` · Distribución pública de binarios firmados y documentación bajo licencia propietaria
+**Licencia del núcleo:** `GNU AGPL-3.0-only` (código Go en `cmd/`, `pkg/` y documentación); `Sãso Full` y uso comercial cerrado bajo licencia comercial separada.
 
 ---
 

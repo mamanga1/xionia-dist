@@ -397,8 +397,8 @@ cd ~/sanjorge-app && flutter build apk --release
 
 Build Linux: `CGO_ENABLED=0`, `-trimpath`, `-ldflags "-s -w"`. Build Android:
 NDK (`aarch64-linux-android24-clang`) con `-ldflags="-checklinkname=0 -X main.BuildType=release -s -w"`
-y `--split-per-abi`. Fuente privada: `xionia-kernel` · Distribución pública
-de binarios y docs bajo licencia propietaria.
+y `--split-per-abi`. Código fuente del núcleo (`cmd/`, `pkg/`) publicado bajo
+`GNU AGPL-3.0-only` (`Sãso Full` y licenciamiento comercial cerrado bajo acuerdo separado).
 
 > Regla de la casa: el faro de producción (kati) **compila siempre su propio
 > binario** (pull → build → install → `setcap` → restart); los binarios de
