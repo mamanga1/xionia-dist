@@ -1,9 +1,16 @@
-Sãso Lite es un cliente de mensajería peer-to-peer soberana sobre xionia-kernel.
+Sãso Lite es una app de mensajería privada que conecta tu teléfono directamente con tus contactos, sin pasar por servidores centrales ni pedirte datos personales.
 
-Características principales:
-- Sin número de teléfono, sin email, sin registro: tu identidad es un DID Ed25519 local.
-- Perforación de NAT y CGNAT mediante Pion ICE (UDP/443), con respaldo por relay.
-- Cifrado híbrido post-cuántico (Noise_IKpsk2: X25519 + ML-KEM-768, ChaCha20-Poly1305) en enlaces directos.
-- Notas de voz cortas (PTT) y grupos.
-- Testigo de enlace Directo/Relay y soporte para Faro propio.
-- Sin trackers, sin Google Play Services, código abierto bajo GNU AGPL-3.0-only.
+¿Qué podés hacer con Sãso Lite?
+- Hablar sin cuenta ni chip: no te pide número de teléfono, email ni registro. Tu identidad se crea en tu propio teléfono.
+- Chatear y mandar audios cortos (PTT) directo de dispositivo a dispositivo, incluso detrás de redes móviles (4G/CGNAT) o Wi-Fi restringido.
+- Crear grupos privados y ver en todo momento si tu conexión viaja directa o por respaldo.
+- Conectarte a los Faros comunitarios o levantar tu propio Faro privado en una PC o VPS con apenas 10 MB de RAM.
+- Cero rastreadores, cero publicidad y código 100 % auditable (GNU AGPL-3.0-only).
+
+Para usuarios técnicos: utiliza identidad Ed25519 (DID), perforación NAT con Pion ICE y cifrado híbrido post-cuántico (X25519 + ML-KEM-768) en enlaces directos.
+
+¿Querés más funciones y apoyar el proyecto?
+Sãso Lite es gratis para siempre. Si necesitás llamadas de voz en vivo (VoIP), envío de archivos de hasta 64 MB o un Faro dedicado para tu equipo, conocé Sãso Full en https://xionia.uk
+
+Repositorio oficial y documentación:
+https://github.com/mamanga1/xionia-dist

@@ -1,9 +1,16 @@
-Sãso Lite is a sovereign peer-to-peer messenger built on xionia-kernel.
+Sãso Lite is a private messaging app that connects your phone directly to your contacts, without central servers or personal accounts.
 
-Key features:
-- No phone number, no email, no registration: your identity is a local Ed25519 DID.
-- NAT and CGNAT traversal via Pion ICE (UDP/443), with optional relay fallback.
-- Hybrid post-quantum encryption (Noise_IKpsk2: X25519 + ML-KEM-768, ChaCha20-Poly1305) on direct links.
-- Short PTT voice notes and group messaging.
-- Direct/Relay link indicator and self-hosted Faro signaling support.
-- Zero trackers, zero Google Play Services, open-source under GNU AGPL-3.0-only.
+What you can do with Sãso Lite:
+- Chat with no account or SIM card: no phone number, email, or sign-up required. Your identity lives on your own device.
+- Send encrypted text messages and short voice notes (PTT) directly from device to device, even behind mobile carrier networks (CGNAT) or restricted Wi-Fi.
+- Create private groups and always see whether your link is Direct or via Relay backup.
+- Connect to community beacons or self-host your own private Faro server on any Linux box or VPS using just 10 MB of RAM.
+- Zero trackers, zero ads, and 100% open-source core (GNU AGPL-3.0-only).
+
+For technical users: built on Ed25519 DID identities, Pion ICE NAT traversal, and hybrid post-quantum encryption (X25519 + ML-KEM-768) on direct tunnels.
+
+Want more features and support development?
+Sãso Lite is free forever. If you need live voice calls (VoIP), large file transfers up to 64 MB, or a managed Faro server for your team, check out Sãso Full at https://xionia.uk
+
+Official repository & documentation:
+https://github.com/mamanga1/xionia-dist

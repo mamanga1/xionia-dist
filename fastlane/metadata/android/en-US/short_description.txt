@@ -1,1 +1,1 @@
-Sovereign P2P encrypted messaging with post-quantum Noise IKpsk2 & ICE
+Private P2P chat with no phone number, no servers, and no registration.
