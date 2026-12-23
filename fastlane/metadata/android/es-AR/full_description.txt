@@ -1,0 +1,9 @@
+Sãso Lite es un cliente de mensajería peer-to-peer soberana sobre xionia-kernel.
+
+Características principales:
+- Sin número de teléfono, sin email, sin registro: tu identidad es un DID Ed25519 local.
+- Perforación de NAT y CGNAT mediante Pion ICE (UDP/443), con respaldo por relay.
+- Cifrado híbrido post-cuántico (Noise_IKpsk2: X25519 + ML-KEM-768, ChaCha20-Poly1305) en enlaces directos.
+- Notas de voz cortas (PTT) y grupos.
+- Testigo de enlace Directo/Relay y soporte para Faro propio.
+- Sin trackers, sin Google Play Services, código abierto bajo GNU AGPL-3.0-only.

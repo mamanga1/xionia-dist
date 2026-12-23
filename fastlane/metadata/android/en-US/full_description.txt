@@ -1,0 +1,9 @@
+Sãso Lite is a sovereign peer-to-peer messenger built on xionia-kernel.
+
+Key features:
+- No phone number, no email, no registration: your identity is a local Ed25519 DID.
+- NAT and CGNAT traversal via Pion ICE (UDP/443), with optional relay fallback.
+- Hybrid post-quantum encryption (Noise_IKpsk2: X25519 + ML-KEM-768, ChaCha20-Poly1305) on direct links.
+- Short PTT voice notes and group messaging.
+- Direct/Relay link indicator and self-hosted Faro signaling support.
+- Zero trackers, zero Google Play Services, open-source under GNU AGPL-3.0-only.

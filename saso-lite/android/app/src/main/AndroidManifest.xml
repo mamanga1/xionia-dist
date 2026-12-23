@@ -1,0 +1,103 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- RED -->
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <uses-permission android:name="android.permission.ACCESS_WIFI_STATE" />
+    <uses-permission android:name="android.permission.CHANGE_WIFI_MULTICAST_STATE" />
+
+    <!-- BACKGROUND / WAKELOCK -->
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_CONNECTED_DEVICE" />
+    <uses-permission android:name="android.permission.WAKE_LOCK" />
+
+    <!-- 0034-A · auto-arranque tras reboot: re-levanta el nodo sin
+         abrir la app. BOOT_COMPLETED es emisión protegida del sistema. -->
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+
+    <!--
+        REQUEST_IGNORE_BATTERY_OPTIMIZATIONS: permite pedirle al usuario
+        que excluya la app del optimizador de batería. Google puede pedir
+        justificación en Play Store — la razón válida es "nodo de red P2P
+        soberano que necesita mantener conexiones cifradas activas".
+        Si Play Store lo rechaza, sacá este permiso y documentalo.
+    -->
+    <uses-permission android:name="android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS" />
+
+    <!-- NOTIFICACIONES (Android 13+) -->
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+
+    <!-- 0033 · el timbre de 0032 (Ringer.kt) vibraba sin permiso — el
+         patrón de llamada se perdía silenciosamente en algunos equipos -->
+    <uses-permission android:name="android.permission.VIBRATE" />
+
+    <!-- 0023 · VoIP: micrófono. Se pide EN RUNTIME al llamar, jamás al
+         abrir la app. required=false: la app de mensajería funciona sin
+         micrófono; la llamada es la que no. -->
+    <uses-permission android:name="android.permission.RECORD_AUDIO" />
+    <uses-feature android:name="android.hardware.microphone" android:required="false" />
+
+    <application
+        android:label="Sãso Lite"
+        android:name=".XionApplication"
+        android:icon="@mipmap/ic_launcher">
+
+        <activity
+            android:name=".MainActivity"
+            android:exported="true"
+            android:launchMode="singleTop"
+            android:taskAffinity=""
+            android:theme="@style/LaunchTheme"
+            android:configChanges="orientation|keyboardHidden|keyboard|screenSize|smallestScreenSize|locale|layoutDirection|fontScale|screenLayout|density|uiMode"
+            android:hardwareAccelerated="true"
+            android:windowSoftInputMode="adjustResize">
+            <meta-data
+                android:name="io.flutter.embedding.android.NormalTheme"
+                android:resource="@style/NormalTheme" />
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+        </activity>
+
+        <!-- Foreground service nativo en Kotlin: mantiene vivo el proceso
+             Go (libxionia.so) en background.
+             0037 · dos tipos: connectedDevice en reposo (nodo P2P);
+             microphone se SUMA durante la llamada (Android 10+ exige el
+             tipo para dejar el mic abierto con la pantalla apagada). La
+             promoción la hace XioniaService.callActive, así el punto
+             verde de "mic en uso" solo aparece llamando. -->
+        <service
+            android:name=".XioniaService"
+            android:foregroundServiceType="connectedDevice"
+            android:exported="false" />
+
+        <!-- 0034-A · tras un reboot o una actualización de APK, re-levanta
+             XioniaService (FGS). exported=true: es el valor que asumían los
+             receivers con intent-filter antes de API 31 y el que mejor
+             entregan los OEM (Samsung One UI, MIUI). No hay riesgo de
+             suplantación: BOOT_COMPLETED, MY_PACKAGE_REPLACED y
+             QUICKBOOT_POWERON son emisiones protegidas — solo el sistema
+             puede enviarlas. -->
+        <receiver
+            android:name=".BootReceiver"
+            android:enabled="true"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+                <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
+                <action android:name="android.intent.action.QUICKBOOT_POWERON" />
+            </intent-filter>
+        </receiver>
+
+        <meta-data
+            android:name="flutterEmbedding"
+            android:value="2" />
+    </application>
+
+    <queries>
+        <intent>
+            <action android:name="android.intent.action.PROCESS_TEXT"/>
+            <data android:mimeType="text/plain"/>
+        </intent>
+    </queries>
+</manifest>

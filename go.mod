@@ -1,6 +1,6 @@
 module github.com/mamanga1/xionia-kernel
 
-go 1.27
+go 1.24.0
 
 require (
 	github.com/charmbracelet/lipgloss v1.1.0

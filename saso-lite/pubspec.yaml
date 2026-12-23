@@ -1,0 +1,29 @@
+name: xionchat_flutter
+description: Sãso Lite — mensajería cifrada E2E + PTT corto (PQ por la sesión)
+publish_to: 'none'
+
+# 0020 · UNA sola fuente de verdad para la versión. De acá sale el
+# versionName del APK (build.gradle lo lee) y — vía
+# --dart-define=APP_VERSION=2.0.0 al compilar — el número que muestra
+# la UI. Nunca más hardcodes en main.dart.
+version: 2.0.0+20
+
+environment:
+  sdk: '>=3.0.0 <4.0.0'
+
+dependencies:
+  flutter:
+    sdk: flutter
+  ffi: ^2.1.0
+  path_provider: ^2.1.1
+  permission_handler: ^11.0.0
+  flutter_local_notifications: ^17.0.0
+  image_picker: ^1.0.7
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^3.0.0
+
+flutter:
+  uses-material-design: true

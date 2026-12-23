@@ -19,22 +19,22 @@ OUT_BASE="android/jniLibs"
 mkdir -p "$OUT_BASE/arm64-v8a" "$OUT_BASE/armeabi-v7a" "$OUT_BASE/x86_64"
 
 # -checklinkname=0: anet (adentro de pion) lo exige. -X: BuildType.
-LDFLAGS="-X main.BuildType=release -checklinkname=0"
+LDFLAGS="-X main.BuildType=release -checklinkname=0 -s -w"
 
 echo "== arm64-v8a =="
 CGO_ENABLED=1 GOOS=android GOARCH=arm64 \
   CC="$TOOLCHAIN/aarch64-linux-android${API}-clang" \
-  go build -buildmode=c-shared -ldflags "$LDFLAGS" -o "$OUT_BASE/arm64-v8a/libxionia.so" ./cmd/mobile
+  go build -trimpath -buildmode=c-shared -ldflags "$LDFLAGS" -o "$OUT_BASE/arm64-v8a/libxionia.so" ./cmd/mobile
 
 echo "== armeabi-v7a =="
 CGO_ENABLED=1 GOOS=android GOARCH=arm GOARM=7 \
   CC="$TOOLCHAIN/armv7a-linux-androideabi${API}-clang" \
-  go build -buildmode=c-shared -ldflags "$LDFLAGS" -o "$OUT_BASE/armeabi-v7a/libxionia.so" ./cmd/mobile
+  go build -trimpath -buildmode=c-shared -ldflags "$LDFLAGS" -o "$OUT_BASE/armeabi-v7a/libxionia.so" ./cmd/mobile
 
 echo "== x86_64 (emulador) =="
 CGO_ENABLED=1 GOOS=android GOARCH=amd64 \
   CC="$TOOLCHAIN/x86_64-linux-android${API}-clang" \
-  go build -buildmode=c-shared -ldflags "$LDFLAGS" -o "$OUT_BASE/x86_64/libxionia.so" ./cmd/mobile
+  go build -trimpath -buildmode=c-shared -ldflags "$LDFLAGS" -o "$OUT_BASE/x86_64/libxionia.so" ./cmd/mobile
 
 echo ""
 echo "Notario del ABI (arm64):"
