@@ -75,7 +75,7 @@ class XioniaService : Service() {
                 return@Thread
             }
             val dataDir = XioniaNative.flutterDataDir(this)
-            if (File(dataDir, "node.key").exists()) {
+            if (File(dataDir, "node.key").exists() && File(dataDir, ".faro_consent").exists()) {
                 try {
                     XioniaNative.setDataDir(dataDir)
                     XioniaNative.connectFaro("")

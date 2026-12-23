@@ -4,6 +4,7 @@ import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
 import android.os.Build
+import java.io.File
 
 /**
  * 0034-A · auto-arranque tras reboot: sin esto, apagar y prender el
@@ -27,6 +28,7 @@ class BootReceiver : BroadcastReceiver() {
         if (a != Intent.ACTION_BOOT_COMPLETED &&
             a != Intent.ACTION_MY_PACKAGE_REPLACED &&
             a != "android.intent.action.QUICKBOOT_POWERON") return
+        if (!File(XioniaNative.flutterDataDir(context), ".faro_consent").exists()) return
         val svc = Intent(context, XioniaService::class.java)
         try {
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {

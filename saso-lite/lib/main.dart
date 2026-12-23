@@ -473,43 +473,90 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
     );
   }
 
+  Future<bool> _pedirConsentimientoFaro() async {
+    await WidgetsBinding.instance.endOfFrame;
+    if (!mounted) return false;
+    final res = await showDialog<bool>(
+      context: context,
+      barrierDismissible: false,
+      builder: (dctx) => AlertDialog(
+        backgroundColor: _panel,
+        title: const Text('Red P2P y Faros semilla', style: TextStyle(color: _amber)),
+        content: const SingleChildScrollView(
+          child: Text(
+            'Sãso Lite funciona sin cuentas ni servidores centrales. '
+            'Para descubrir pares y perforar NAT/CGNAT necesita conectarse a un Faro de señalización amnésico (sin logs).\n\n'
+            'Faros semilla incluidos:\n'
+            '• 190.220.45.26:443 — Semilla Bunker (Corrientes)\n'
+            '• 141.148.42.190:443 — Semilla Oracle Cloud\n\n'
+            'También podés levantar tu propio Faro en cualquier Linux/VPS leyendo la documentación en:\n'
+            'github.com/mamanga1/xionia-dist (docs/FAROS.md) · xionia.uk\n\n'
+            '¿Autorizás conectar la app a la red ahora?',
+            style: TextStyle(color: _text, height: 1.4),
+          ),
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.of(dctx).pop(false),
+            child: const Text('Solo local (sin red)', style: TextStyle(color: _dim)),
+          ),
+          TextButton(
+            onPressed: () => Navigator.of(dctx).pop(true),
+            child: const Text('Aceptar y conectar', style: TextStyle(color: _green)),
+          ),
+        ],
+      ),
+    );
+    return res ?? false;
+  }
+
   Future<void> _init() async {
     Xionia.init();
     if (!Xionia.ready) { setState(() => _loadError = Xionia.loadError); return; }
-    if (Platform.isAndroid) {
-      try {
-        if (await Permission.notification.isDenied) await Permission.notification.request();
-        if (await Permission.microphone.isDenied) await Permission.microphone.request();
-        if (await Permission.ignoreBatteryOptimizations.isDenied) {
-          await Permission.ignoreBatteryOptimizations.request();
-        }
-      } catch (_) {}
-      // 0034-A · el permiso puede estar pedido y aun así MIUI/Doze mata
-      // el nodo: se consulta el estado REAL del PowerManager y se guía.
-      _scheduleBatteryGuidance();
-    }
     final dir = await getApplicationDocumentsDirectory();
     Xionia.setDataDir(dir.path);
-    // 0038 · el modo quieto se recuerda entre arranques.
     await _cargarAjustes();
-    // Auto-conectar al faro guardado (persistente)
-    final sf = Xionia.getFaroAddr();
-    final sa = sf.split(' (').first.trim();
-    if (sa.isNotEmpty && sa != 'off') {
-      // B3: un faros.json de la era 3478 se normaliza antes de reconectar.
-      await Future(() => Xionia.connectFaro(_normalizarFaro(sa)));
-    }
-    await _initNotifications();
-    if (Platform.isAndroid) {
-      _svcChannel.setMethodCallHandler((call) async {
-        if (call.method == 'openNav') _handleNativeNav(call.arguments);
+    final consentFile = File('${dir.path}/.faro_consent');
+    var consented = await consentFile.exists();
+    if (!consented) {
+      setState(() {
+        myDID = Xionia.getMyDID();
+        faroConnected = false;
+        _loadContacts();
       });
-      try { await _svcChannel.invokeMethod('startService'); } catch (_) {}
+      consented = await _pedirConsentimientoFaro();
+      if (consented) {
+        try { await consentFile.writeAsString('accepted\n'); } catch (_) {}
+      }
     }
-    MessageBus.instance.start();
+    if (consented) {
+      if (Platform.isAndroid) {
+        try {
+          if (await Permission.notification.isDenied) await Permission.notification.request();
+          if (await Permission.microphone.isDenied) await Permission.microphone.request();
+          if (await Permission.ignoreBatteryOptimizations.isDenied) {
+            await Permission.ignoreBatteryOptimizations.request();
+          }
+        } catch (_) {}
+        _scheduleBatteryGuidance();
+      }
+      final sf = Xionia.getFaroAddr();
+      final sa = sf.split(' (').first.trim();
+      if (sa.isNotEmpty && sa != 'off') {
+        await Future(() => Xionia.connectFaro(_normalizarFaro(sa)));
+      }
+      await _initNotifications();
+      if (Platform.isAndroid) {
+        _svcChannel.setMethodCallHandler((call) async {
+          if (call.method == 'openNav') _handleNativeNav(call.arguments);
+        });
+        try { await _svcChannel.invokeMethod('startService'); } catch (_) {}
+      }
+      MessageBus.instance.start();
+    }
     setState(() {
       myDID = Xionia.getMyDID();
-      faroConnected = !Xionia.getFaroAddr().contains('off');
+      faroConnected = consented && !Xionia.getFaroAddr().contains('off');
       _loadContacts();
     });
     if (Platform.isAndroid) {
