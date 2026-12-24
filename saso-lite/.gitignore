@@ -49,3 +49,6 @@ android/.gradle/
 android/.kotlin/
 .flutter-plugins
 .flutter-plugins-dependencies
+android/key.properties
+*.jks
+*.keystore
