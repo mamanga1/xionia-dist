@@ -13,7 +13,7 @@ description: |
   - Cero dependencias propietarias, sin rastreadores ni permisos intrusivos.
 license: AGPL-3.0-only
 website: https://xionia.uk
-tags: [communication, privacy, p2p]
+tags: [chat, messaging, communication, privacy, e2ee, encryption, p2p, mesh, post-quantum, foss, degoogled]
 
 icon: ./fastlane/metadata/android/en-US/images/icon.png
 images:
