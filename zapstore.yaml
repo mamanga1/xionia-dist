@@ -1,0 +1,25 @@
+repository: https://github.com/mamanga1/xionia-dist
+release_source: https://github.com/mamanga1/xionia-dist
+release_filter: '^v2\.3\.0$'
+match: '^Saso-Lite-2.0.apk$'
+
+name: Sãso Lite
+summary: Mensajería P2P soberana con cifrado post-cuántico y PTT táctico
+description: |
+  Cliente móvil de mensajería soberana sobre el núcleo XionIA:
+  - Cifrado híbrido post-cuántico (Noise IKpsk2 con ML-KEM-768 + X25519).
+  - Túneles directos perforando NAT/CGNAT sin servidores centrales ni registro.
+  - Notas de voz tácticas PTT (AMR-NB) y grupos cifrados.
+  - Cero dependencias propietarias, sin rastreadores ni permisos intrusivos.
+license: AGPL-3.0-only
+website: https://xionia.uk
+tags: [communication, privacy, p2p]
+
+icon: ./fastlane/metadata/android/en-US/images/icon.png
+images:
+  - ./fastlane/metadata/android/en-US/images/phoneScreenshots/1.jpg
+  - ./fastlane/metadata/android/en-US/images/phoneScreenshots/2.jpg
+  - ./fastlane/metadata/android/en-US/images/phoneScreenshots/3.jpg
+  - ./fastlane/metadata/android/en-US/images/phoneScreenshots/4.jpg
+
+metadata_sources: [fastlane, github]

@@ -39,3 +39,5 @@ sanjorge-app/android/app/src/main/jniLibs/*/libxionia.h
 verificar-cadena.py
 xionia-core-hooks/
 /android/
+
+.env
